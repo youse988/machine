@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - CouturePro</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-page {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, var(--background), var(--muted));
+        }
+
+        .contact-hero {
+            padding-top: 8rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            padding: 2px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            display: inline-flex;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:nth-child(2) .contact-icon-wrapper {
+            background: linear-gradient(to right, #a855f7, #ec4899);
+        }
+
+        .contact-card:nth-child(3) .contact-icon-wrapper {
+            background: linear-gradient(to right, #f97316, #ef4444);
+        }
+
+        .contact-card:nth-child(4) .contact-icon-wrapper {
+            background: linear-gradient(to right, #10b981, #059669);
+        }
+
+        .contact-card:hover .contact-icon-wrapper {
+            transform: scale(1.1) rotate(12deg);
+        }
+
+        .contact-icon-inner {
+            width: 100%;
+            height: 100%;
+            background: var(--background);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card-details {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .contact-main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 6rem;
+        }
+
+        @media (min-width: 1024px) {
+            .contact-main-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-card {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-glow {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 256px;
+            height: 256px;
+            background: rgba(26, 26, 26, 0.05);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-badge {
+            display: inline-flex;
+            padding: 0.5rem 1rem;
+            background: rgba(26, 26, 26, 0.1);
+            color: var(--primary);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .form-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-description {
+            color: var(--muted-foreground);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--background);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            transform: scale(1.01);
+        }
+
+        .form-textarea {
+            resize: none;
+            min-height: 150px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: var(--primary-foreground);
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .map-card {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 400px;
+            position: relative;
+        }
+
+        .map-card iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease;
+        }
+
+        .map-card:hover iframe {
+            filter: grayscale(0%);
+        }
+
+        .info-card {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 256px;
+            height: 256px;
+            background: rgba(26, 26, 26, 0.05);
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .info-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-list {
+            list-style: none;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: calc(var(--radius) - 2px);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(26, 26, 26, 0.05);
+        }
+
+        .info-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(26, 26, 26, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-icon-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .info-text {
+            color: var(--muted-foreground);
+        }
+
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="6" cy="6" r="3"></circle>
+                        <path d="M8.12 8.12 12 12"></path>
+                        <path d="M20 4 8.12 15.88"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <path d="M14.8 14.8 20 20"></path>
+                    </svg>
+                    <span class="logo-text">CouturePro</span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                    <a href="products.html" class="nav-link">Produits</a>
+                    <a href="about.html" class="nav-link">À Propos</a>
+                    <a href="contact.html" class="nav-link active">Contact</a>
+                </div>
+
+                <a href="contact.html" class="btn btn-primary desktop-only">Demander un devis</a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="index.html" class="mobile-link">Accueil</a>
+                <a href="products.html" class="mobile-link">Produits</a>
+                <a href="about.html" class="mobile-link">À Propos</a>
+                <a href="contact.html" class="mobile-link">Contact</a>
+                <a href="contact.html" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="contact-page">
+        <!-- Hero Section -->
+        <section class="contact-hero">
+            <div class="hero-bg">
+                <div class="twinkle-container"></div>
+            </div>
+
+            <div class="container">
+                <div class="section-header">
+                    <div class="badge badge-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>Contactez-nous</span>
+                    </div>
+                    <h1 class="section-title">Parlons de Votre <span class="text-primary">Projet</span></h1>
+                    <p class="section-description">
+                        Notre équipe d'experts est à votre écoute pour vous conseiller et répondre à toutes vos questions
+                    </p>
+                </div>
+
+                <!-- Contact Info Cards -->
+                <div class="contact-info-grid">
+                    <div class="contact-card" data-index="0">
+                        <div class="contact-icon-wrapper">
+                            <div class="contact-icon-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="contact-card-title">Adresse</h3>
+                        <p class="contact-card-details">123 Rue de la Couture
+75001 Paris, France</p>
+                    </div>
+
+                    <div class="contact-card" data-index="1">
+                        <div class="contact-icon-wrapper">
+                            <div class="contact-icon-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="contact-card-title">Téléphone</h3>
+                        <p class="contact-card-details">+33 1 23 45 67 89
+Lun-Ven: 9h-18h</p>
+                    </div>
+
+                    <div class="contact-card" data-index="2">
+                        <div class="contact-icon-wrapper">
+                            <div class="contact-icon-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="contact-card-title">Email</h3>
+                        <p class="contact-card-details">contact@couturepro.fr
+support@couturepro.fr</p>
+                    </div>
+
+                    <div class="contact-card" data-index="3">
+                        <div class="contact-icon-wrapper">
+                            <div class="contact-icon-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="contact-card-title">Horaires</h3>
+                        <p class="contact-card-details">Lun-Ven: 9h-18h
+Sam: 10h-16h</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form & Map Section -->
+        <section>
+            <div class="container">
+                <div class="contact-main-grid">
+                    <!-- Contact Form -->
+                    <div class="form-card">
+                        <div class="form-glow"></div>
+                        
+                        <div class="form-header">
+                            <div class="form-badge">Demande de devis</div>
+                            <h2 class="form-title">Envoyez-nous un message</h2>
+                            <p class="form-description">
+                                Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais
+                            </p>
+                        </div>
+
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Nom complet *</label>
+                                <input 
+                                    type="text" 
+                                    id="name" 
+                                    name="name" 
+                                    class="form-input" 
+                                    placeholder="Jean Dupont"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="email">Email *</label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email" 
+                                        class="form-input" 
+                                        placeholder="jean@example.com"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="phone">Téléphone</label>
+                                    <input 
+                                        type="tel" 
+                                        id="phone" 
+                                        name="phone" 
+                                        class="form-input" 
+                                        placeholder="+33 6 12 34 56 78"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="subject">Sujet *</label>
+                                <input 
+                                    type="text" 
+                                    id="subject" 
+                                    name="subject" 
+                                    class="form-input" 
+                                    placeholder="Demande d'information"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="message">Message *</label>
+                                <textarea 
+                                    id="message" 
+                                    name="message" 
+                                    class="form-textarea" 
+                                    placeholder="Décrivez votre projet ou votre demande..."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-btn">
+                                <span>Envoyer le message</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Side Column -->
+                    <div class="side-column">
+                        <!-- Map -->
+                        <div class="map-card">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9914406081493!2d2.3412!3d48.8606!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sEiffel%20Tower!5e0!3m2!1sen!2sfr!4v1234567890"
+                                allowfullscreen
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                            ></iframe>
+                        </div>
+
+                        <!-- Info Card -->
+                        <div class="info-card">
+                            <div class="info-glow"></div>
+                            <h3 class="info-title">Pourquoi nous choisir ?</h3>
+                            <ul class="info-list">
+                                <li class="info-item">
+                                    <div class="info-icon">
+                                        <div class="info-icon-dot"></div>
+                                    </div>
+                                    <span class="info-text">Réponse sous 24h garantie</span>
+                                </li>
+                                <li class="info-item">
+                                    <div class="info-icon">
+                                        <div class="info-icon-dot"></div>
+                                    </div>
+                                    <span class="info-text">Devis personnalisé gratuit</span>
+                                </li>
+                                <li class="info-item">
+                                    <div class="info-icon">
+                                        <div class="info-icon-dot"></div>
+                                    </div>
+                                    <span class="info-text">Équipe d'experts à votre service</span>
+                                </li>
+                                <li class="info-item">
+                                    <div class="info-icon">
+                                        <div class="info-icon-dot"></div>
+                                    </div>
+                                    <span class="info-text">SAV réactif et professionnel</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bg">
+            <div class="footer-glow glow-1"></div>
+            <div class="footer-glow glow-2"></div>
+        </div>
+
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="6" cy="6" r="3"></circle>
+                            <path d="M8.12 8.12 12 12"></path>
+                            <path d="M20 4 8.12 15.88"></path>
+                            <circle cx="6" cy="18" r="3"></circle>
+                            <path d="M14.8 14.8 20 20"></path>
+                        </svg>
+                        <span>CouturePro</span>
+                    </div>
+                    <p class="footer-description">
+                        Votre partenaire de confiance pour des machines à coudre professionnelles de haute qualité.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Nos Produits</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Machines Industrielles</a></li>
+                        <li><a href="products.html">Machines Domestiques</a></li>
+                        <li><a href="products.html">Surjeteuses</a></li>
+                        <li><a href="products.html">Accessoires</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Contact</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>123 Rue de la Couture<br>75001 Paris, France</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <span>+33 1 23 45 67 89</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>contact@couturepro.fr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 CouturePro. Tous droits réservés.</p>
+                <div class="footer-legal">
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Conditions d'utilisation</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Produits - CouturePro</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .products-page {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, var(--background), var(--muted));
+        }
+
+        .products-hero {
+            padding-top: 8rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .filter-container {
+            display: inline-grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.25rem;
+            background: var(--muted);
+            padding: 0.25rem;
+            border-radius: var(--radius);
+            max-width: 48rem;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .filter-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: calc(var(--radius) - 2px);
+            transition: all 0.3s ease;
+            color: var(--foreground);
+        }
+
+        .filter-btn:hover {
+            background: rgba(26, 26, 26, 0.05);
+        }
+
+        .filter-btn.active {
+            background: var(--background);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .products-section {
+            padding-bottom: 6rem;
+        }
+
+        .product-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding-top: 0.5rem;
+        }
+
+        .spec-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--muted);
+            border-radius: calc(var(--radius) - 2px);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .spec-badge svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.125rem;
+        }
+
+        .star {
+            width: 12px;
+            height: 12px;
+            fill: #fbbf24;
+            color: #fbbf24;
+        }
+
+        .star.empty {
+            fill: #d1d5db;
+            color: #d1d5db;
+        }
+
+        .rating-number {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+        }
+
+        .speed-badge {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .product-card:hover .speed-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .product-buttons .btn {
+            flex: 1;
+        }
+
+        .btn-quote {
+            padding: 0.75rem 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="6" cy="6" r="3"></circle>
+                        <path d="M8.12 8.12 12 12"></path>
+                        <path d="M20 4 8.12 15.88"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <path d="M14.8 14.8 20 20"></path>
+                    </svg>
+                    <span class="logo-text">CouturePro</span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                    <a href="products.html" class="nav-link active">Produits</a>
+                    <a href="about.html" class="nav-link">À Propos</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+
+                <a href="contact.html" class="btn btn-primary desktop-only">Demander un devis</a>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="index.html" class="mobile-link">Accueil</a>
+                <a href="products.html" class="mobile-link">Produits</a>
+                <a href="about.html" class="mobile-link">À Propos</a>
+                <a href="contact.html" class="mobile-link">Contact</a>
+                <a href="contact.html" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="products-page">
+        <!-- Hero Section -->
+        <section class="products-hero">
+            <div class="hero-bg">
+                <div class="twinkle-container"></div>
+            </div>
+
+            <div class="container">
+                <div class="section-header">
+                    <div class="badge badge-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                        <span>Catalogue Complet</span>
+                    </div>
+                    <h1 class="section-title">Nos <span class="text-primary">Machines à Coudre</span></h1>
+                    <p class="section-description">
+                        Découvrez notre gamme complète de machines professionnelles et domestiques
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section">
+            <div class="container">
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <div class="filter-container">
+                        <button class="filter-btn active" data-filter="all">Tous</button>
+                        <button class="filter-btn" data-filter="industrial">Industrielles</button>
+                        <button class="filter-btn" data-filter="domestic">Domestiques</button>
+                        <button class="filter-btn" data-filter="overlock">Surjeteuses</button>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card" data-category="industrial" data-index="0">
+                        <div class="product-badge badge-blue">Bestseller</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1597480420735-cca62e7f4a7c?w=800&q=80')">
+                            <div class="product-overlay"></div>
+                            <div class="speed-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 14 4-4"></path>
+                                    <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                                </svg>
+                                <span>2000 points/min</span>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">IndustriMax Pro 5000</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </div>
+                                <span class="rating-number">(4.9)</span>
+                            </div>
+                            <p class="product-category">Industrielle</p>
+                            <div class="product-features">
+                                <div class="feature-item">Écran tactile 10"</div>
+                                <div class="feature-item">Moteur direct</div>
+                                <div class="feature-item">150 points de couture</div>
+                            </div>
+                            <div class="product-specs">
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                    550W
+                                </span>
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    5 ans
+                                </span>
+                            </div>
+                            <div class="product-price">4,999€</div>
+                            <div class="product-buttons">
+                                <a href="contact.html" class="btn btn-primary">
+                                    <span>Détails</span>
+                                </a>
+                                <a href="contact.html" class="btn btn-outline btn-quote">Devis</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card" data-category="industrial" data-index="1">
+                        <div class="product-badge badge-purple">Premium</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1550976643-83b882e1860f?w=800&q=80')">
+                            <div class="product-overlay"></div>
+                            <div class="speed-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 14 4-4"></path>
+                                    <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                                </svg>
+                                <span>3000 points/min</span>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">IndustriMax Elite 7000</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </div>
+                                <span class="rating-number">(5.0)</span>
+                            </div>
+                            <p class="product-category">Industrielle</p>
+                            <div class="product-features">
+                                <div class="feature-item">Interface numérique</div>
+                                <div class="feature-item">Anti-vibration</div>
+                                <div class="feature-item">200 points de couture</div>
+                            </div>
+                            <div class="product-specs">
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                    750W
+                                </span>
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    7 ans
+                                </span>
+                            </div>
+                            <div class="product-price">7,499€</div>
+                            <div class="product-buttons">
+                                <a href="contact.html" class="btn btn-primary">
+                                    <span>Détails</span>
+                                </a>
+                                <a href="contact.html" class="btn btn-outline btn-quote">Devis</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card" data-category="domestic" data-index="2">
+                        <div class="product-badge" style="background: linear-gradient(to right, #10b981, #059669);">Nouveau</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1543512214-318c7553f230?w=800&q=80')">
+                            <div class="product-overlay"></div>
+                            <div class="speed-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 14 4-4"></path>
+                                    <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                                </svg>
+                                <span>1000 points/min</span>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">HomeCouture Elite</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </div>
+                                <span class="rating-number">(4.8)</span>
+                            </div>
+                            <p class="product-category">Domestique</p>
+                            <div class="product-features">
+                                <div class="feature-item">200 points de couture</div>
+                                <div class="feature-item">Ultra silencieuse</div>
+                                <div class="feature-item">Écran LCD</div>
+                            </div>
+                            <div class="product-specs">
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                    85W
+                                </span>
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    3 ans
+                                </span>
+                            </div>
+                            <div class="product-price">1,299€</div>
+                            <div class="product-buttons">
+                                <a href="contact.html" class="btn btn-primary">
+                                    <span>Détails</span>
+                                </a>
+                                <a href="contact.html" class="btn btn-outline btn-quote">Devis</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card" data-category="domestic" data-index="3">
+                        <div class="product-badge" style="background: linear-gradient(to right, #eab308, #f97316);">Idéal Débutants</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1597562783346-3c08c90d9be7?w=800&q=80')">
+                            <div class="product-overlay"></div>
+                            <div class="speed-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 14 4-4"></path>
+                                    <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                                </svg>
+                                <span>800 points/min</span>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">HomeCouture Starter</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </div>
+                                <span class="rating-number">(4.6)</span>
+                            </div>
+                            <p class="product-category">Domestique</p>
+                            <div class="product-features">
+                                <div class="feature-item">50 points de couture</div>
+                                <div class="feature-item">Légère et portable</div>
+                                <div class="feature-item">LED intégré</div>
+                            </div>
+                            <div class="product-specs">
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                    70W
+                                </span>
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    2 ans
+                                </span>
+                            </div>
+                            <div class="product-price">599€</div>
+                            <div class="product-buttons">
+                                <a href="contact.html" class="btn btn-primary">
+                                    <span>Détails</span>
+                                </a>
+                                <a href="contact.html" class="btn btn-outline btn-quote">Devis</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="product-card" data-category="overlock" data-index="4">
+                        <div class="product-badge badge-orange">Populaire</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1558769132-cb1aea41c0e5?w=800&q=80')">
+                            <div class="product-overlay"></div>
+                            <div class="speed-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 14 4-4"></path>
+                                    <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                                </svg>
+                                <span>1500 points/min</span>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">OverlockPro 3000</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </div>
+                                <span class="rating-number">(4.7)</span>
+                            </div>
+                            <p class="product-category">Surjeteuse</p>
+                            <div class="product-features">
+                                <div class="feature-item">4 fils</div>
+                                <div class="feature-item">Coupe automatique</div>
+                                <div class="feature-item">Enfilage simplifié</div>
+                            </div>
+                            <div class="product-specs">
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                    120W
+                                </span>
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    3 ans
+                                </span>
+                            </div>
+                            <div class="product-price">899€</div>
+                            <div class="product-buttons">
+                                <a href="contact.html" class="btn btn-primary">
+                                    <span>Détails</span>
+                                </a>
+                                <a href="contact.html" class="btn btn-outline btn-quote">Devis</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="product-card" data-category="overlock" data-index="5">
+                        <div class="product-badge" style="background: linear-gradient(to right, #ef4444, #ec4899);">Pro</div>
+                        <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1565694451052-68f8e6b7a0c7?w=800&q=80')">
+                            <div class="product-overlay"></div>
+                            <div class="speed-badge">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m12 14 4-4"></path>
+                                    <path d="M3.34 19a10 10 0 1 1 17.32 0"></path>
+                                </svg>
+                                <span>1800 points/min</span>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">OverlockPro 5000</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    <svg class="star" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                </div>
+                                <span class="rating-number">(4.9)</span>
+                            </div>
+                            <p class="product-category">Surjeteuse</p>
+                            <div class="product-features">
+                                <div class="feature-item">5 fils</div>
+                                <div class="feature-item">Système pneumatique</div>
+                                <div class="feature-item">Éclairage LED</div>
+                            </div>
+                            <div class="product-specs">
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                    150W
+                                </span>
+                                <span class="spec-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    4 ans
+                                </span>
+                            </div>
+                            <div class="product-price">1,499€</div>
+                            <div class="product-buttons">
+                                <a href="contact.html" class="btn btn-primary">
+                                    <span>Détails</span>
+                                </a>
+                                <a href="contact.html" class="btn btn-outline btn-quote">Devis</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bg">
+            <div class="footer-glow glow-1"></div>
+            <div class="footer-glow glow-2"></div>
+        </div>
+
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="6" cy="6" r="3"></circle>
+                            <path d="M8.12 8.12 12 12"></path>
+                            <path d="M20 4 8.12 15.88"></path>
+                            <circle cx="6" cy="18" r="3"></circle>
+                            <path d="M14.8 14.8 20 20"></path>
+                        </svg>
+                        <span>CouturePro</span>
+                    </div>
+                    <p class="footer-description">
+                        Votre partenaire de confiance pour des machines à coudre professionnelles de haute qualité.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Nos Produits</h3>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Machines Industrielles</a></li>
+                        <li><a href="products.html">Machines Domestiques</a></li>
+                        <li><a href="products.html">Surjeteuses</a></li>
+                        <li><a href="products.html">Accessoires</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Contact</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span>123 Rue de la Couture<br>75001 Paris, France</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <span>+33 1 23 45 67 89</span>
+                        </div>
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>contact@couturepro.fr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 CouturePro. Tous droits réservés.</p>
+                <div class="footer-legal">
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Conditions d'utilisation</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
